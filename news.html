@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="آخرین مطالب کانال تلگرام کافی‌نت طلوع سبزوار">
+<link rel="icon" href="https://cafenet55.github.io/images/CafeNet55_Logo.png">
+<title>آخرین مطالب کافی‌نت طلوع</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+  :root{
+    --bg:#fff6ea; --card:#ffffff; --ink:#2b2118; --muted:#8a7460;
+    --red:#d92b20; --red-dark:#b01e14; --orange:#f97316; --amber:#ffb020;
+    --line:#f3e2cd; --soft:#fff1de; --radius:20px;
+    --shadow:0 10px 30px rgba(185,90,20,.10),0 2px 8px rgba(185,90,20,.06);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:Vazirmatn,Tahoma,system-ui,sans-serif;line-height:1.9;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--red-dark)}
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px 48px}
+
+  /* ---------- header ---------- */
+  header.hero{
+    background:linear-gradient(135deg,#c81e12 0%,#e8451c 55%,#f97316 100%);
+    color:#fff;text-align:center;padding:34px 16px 30px;position:relative;overflow:hidden;
+  }
+  header.hero::after{
+    content:"";position:absolute;inset:auto -60px -110px auto;width:260px;height:260px;
+    border-radius:50%;background:rgba(255,255,255,.12);
+  }
+  header.hero::before{
+    content:"";position:absolute;inset:-90px auto auto -70px;width:210px;height:210px;
+    border-radius:50%;background:rgba(255,176,32,.25);
+  }
+  .hero-in{position:relative;z-index:1;max-width:760px;margin:0 auto}
+  .logo{
+    width:96px;height:96px;object-fit:contain;background:#fff;border-radius:26px;
+    padding:8px;box-shadow:0 12px 28px rgba(0,0,0,.22);
+  }
+  .hero h1{margin:14px 0 2px;font-size:clamp(24px,6vw,34px);font-weight:900;line-height:1.5}
+  .hero p{margin:0;font-size:15px;opacity:.95}
+  .hero .chan{direction:ltr;unicode-bidi:embed;font-weight:700}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;
+    padding:11px 22px;font-size:15px;font-weight:800;text-decoration:none;
+    transition:transform .15s ease,box-shadow .15s ease;min-height:46px;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-white{background:#fff;color:var(--red-dark);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .btn-ghost{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.65)}
+  .btn svg{width:19px;height:19px;flex:none}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:20;background:rgba(255,246,234,.92);
+    backdrop-filter:blur(8px);padding:12px 0 10px;margin-bottom:6px;
+  }
+  .toolbar-row{display:flex;gap:10px;align-items:center}
+  .search{flex:1;position:relative}
+  .search input{
+    width:100%;height:46px;border:1.5px solid var(--line);border-radius:999px;
+    background:#fff;padding:0 44px 0 16px;font-family:inherit;font-size:15px;color:var(--ink);
+    outline:none;
+  }
+  .search input:focus{border-color:var(--orange)}
+  .search svg{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted)}
+  .refresh{
+    display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);
+    background:#fff;color:var(--red-dark);border-radius:999px;padding:0 18px;
+    font-size:14.5px;font-weight:800;height:46px;
+  }
+  .refresh svg{width:18px;height:18px}
+  .refresh.spin svg{animation:rot .8s linear infinite}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  .status{font-size:13px;color:var(--muted);margin:8px 4px 0;min-height:22px}
+  .status b{color:var(--red-dark)}
+
+  /* ---------- posts ---------- */
+  .post{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px 18px 14px;margin:16px 0;overflow:hidden;
+  }
+  .post-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .badge-new{
+    background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;
+    font-size:12px;font-weight:800;border-radius:999px;padding:2px 12px;line-height:1.9;
+  }
+  .post-date{font-size:13.5px;color:var(--muted);font-weight:600}
+  .post-views{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+  .post-views svg{width:16px;height:16px}
+  .post-head .spacer{flex:1}
+  .icon-btn{
+    width:40px;height:40px;min-height:40px;border-radius:50%;border:1.5px solid var(--line);
+    background:#fff;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;
+    text-decoration:none;padding:0;
+  }
+  .icon-btn svg{width:17px;height:17px}
+  .fwd{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+  .fwd b{color:var(--red-dark)}
+  .post-text{font-size:16px;overflow-wrap:anywhere}
+  .post-text a{word-break:break-all}
+  .post-text code{background:var(--soft);border-radius:6px;padding:0 6px;font-size:14px;direction:ltr;unicode-bidi:embed}
+  .post-text pre{background:var(--soft);border-radius:12px;padding:12px;overflow:auto;direction:ltr;text-align:left;font-size:13.5px;line-height:1.7}
+  .post-text blockquote{margin:10px 0;padding:4px 14px;border-right:4px solid var(--amber);color:#5c4632;background:#fffaf2;border-radius:8px}
+  .clamped{max-height:340px;overflow:hidden;position:relative;
+    -webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+  .more-btn{
+    background:none;border:0;color:var(--red-dark);font-weight:800;font-size:15px;
+    padding:6px 2px;min-height:40px;
+  }
+  .media{margin:12px -18px 4px;display:grid;gap:3px}
+  .media.one{grid-template-columns:1fr}
+  .media.many{grid-template-columns:1fr 1fr}
+  .media a{display:block;line-height:0}
+  .media img{width:100%;height:100%;max-height:520px;object-fit:cover;display:block;background:var(--soft)}
+  .media.one img{object-fit:contain;max-height:560px}
+  .media video{width:100%;max-height:520px;display:block;background:#000}
+  .media audio{width:100%}
+  .doc-chip{
+    display:flex;align-items:center;gap:12px;background:var(--soft);border:1px solid var(--line);
+    border-radius:14px;padding:12px 14px;margin-top:12px;text-decoration:none;color:var(--ink);
+  }
+  .doc-ico{
+    width:44px;height:44px;flex:none;border-radius:12px;color:#fff;font-weight:900;font-size:12px;
+    background:linear-gradient(135deg,var(--red),var(--orange));
+    display:flex;align-items:center;justify-content:center;direction:ltr;
+  }
+  .doc-chip .t{font-weight:800;font-size:14.5px;overflow-wrap:anywhere;line-height:1.6}
+  .doc-chip .s{font-size:13px;color:var(--muted);line-height:1.6}
+  .preview{
+    display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    margin-top:12px;text-decoration:none;color:var(--ink);background:#fffdf8;
+  }
+  .preview img{width:100%;max-height:300px;object-fit:cover;display:block}
+  .preview .pv-in{padding:10px 14px}
+  .preview .pv-t{font-weight:800;font-size:15px;line-height:1.7}
+  .preview .pv-d{font-size:13.5px;color:var(--muted);line-height:1.8}
+  .post-foot{
+    display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;
+    border-top:1px dashed var(--line);flex-wrap:wrap;
+  }
+  .tg-link{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;
+    font-size:14.5px;color:#fff;border-radius:999px;padding:9px 18px;min-height:44px;
+    background:linear-gradient(135deg,#229ed9,#1b7fb8);
+  }
+  .tg-link svg{width:17px;height:17px}
+  .copy-btn{
+    border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
+    padding:0 16px;font-size:13.5px;font-weight:700;height:44px;
+  }
+
+  /* ---------- states ---------- */
+  .skeleton{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}
+  .sk{border-radius:10px;background:linear-gradient(90deg,#f7e8d4,#fdf3e3,#f7e8d4);background-size:200% 100%;animation:sh 1.3s infinite}
+  @keyframes sh{to{background-position:-200% 0}}
+  .empty,.error-box{
+    text-align:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:38px 22px;margin:20px 0;box-shadow:var(--shadow);
+  }
+  .empty h2,.error-box h2{margin:0 0 8px;font-size:20px}
+  .empty p,.error-box p{margin:0 auto 18px;color:var(--muted);font-size:15px;max-width:440px}
+  .error-box .row,.empty .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn-red{background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;box-shadow:0 8px 20px rgba(217,43,32,.28)}
+  .btn-line{background:#fff;color:var(--red-dark);border:1.5px solid var(--line)}
+  .load-more{display:flex;justify-content:center;margin:26px 0 6px}
+  .load-more button{
+    border:1.5px solid var(--line);background:#fff;color:var(--red-dark);border-radius:999px;
+    padding:0 30px;height:50px;font-size:15.5px;font-weight:800;box-shadow:var(--shadow);
+  }
+  .load-more button:disabled{opacity:.55;cursor:default}
+  footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:34px;line-height:2.1}
+  footer a{font-weight:800;text-decoration:none}
+  .toast{
+    position:fixed;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    right:50%;transform:translate(50%,80px);background:#2b2118;color:#fff;border-radius:999px;
+    padding:10px 24px;font-size:14.5px;font-weight:700;z-index:50;transition:transform .3s ease;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);pointer-events:none;max-width:92vw;text-align:center;
+  }
+  .toast.show{transform:translate(50%,0)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <img class="logo" src="https://cafenet55.github.io/images/CafeNet55_Logo.png" alt="لوگوی کافی‌نت طلوع" onerror="this.style.display='none'">
+    <h1>آخرین مطالب کافی‌نت طلوع</h1>
+    <p>تازه‌ترین اطلاعیه‌های کانال تلگرام <span class="chan">@CafeNet55</span></p>
+    <div class="hero-btns">
+      <a class="btn btn-white" href="https://t.me/CafeNet55" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L7.68 12.7 2.87 11.2c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.35 1.54Z"/></svg>
+        مشاهده در تلگرام
+      </a>
+      <a class="btn btn-ghost" href="https://cafenet55.github.io/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        بازگشت به صفحه اصلی
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" type="search" placeholder="جستجو در مطالب…" aria-label="جستجو در مطالب">
+      </div>
+      <button class="refresh" id="refreshBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        تازه‌سازی
+      </button>
+    </div>
+    <p class="status" id="status" role="status">در حال دریافت آخرین مطالب…</p>
+  </div>
+
+  <main id="feed" aria-live="polite"></main>
+
+  <div class="load-more" id="loadMoreWrap" hidden>
+    <button id="loadMoreBtn" type="button">مشاهده پست‌های قدیمی‌تر</button>
+  </div>
+
+  <footer>
+    کافی‌نت طلوع سبزوار —
+    <a href="https://t.me/CafeNet55" target="_blank" rel="noopener">کانال تلگرام</a>
+    ·
+    <a href="https://cafenet55.github.io/">صفحه اصلی سایت</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var CHANNEL = "CafeNet55";
+  var FEED_URL = "https://t.me/s/" + CHANNEL;
+  var feedEl = document.getElementById("feed");
+  var statusEl = document.getElementById("status");
+  var refreshBtn = document.getElementById("refreshBtn");
+  var searchEl = document.getElementById("search");
+  var loadMoreWrap = document.getElementById("loadMoreWrap");
+  var loadMoreBtn = document.getElementById("loadMoreBtn");
+  var toastEl = document.getElementById("toast");
+
+  var posts = [];        // parsed posts, newest first
+  var displayLimit = 20; // posts shown at once (from posts.json)
+  var fromSite = false;  // true when posts came from same-origin posts.json
+  var oldestId = null;   // for ?before=
+  var loading = false;
+  var toastTimer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------------- fetching via CORS proxies ---------------- */
+  function proxyUrls(target){
+    var enc = encodeURIComponent(target);
+    return [
+      target,
+      "https://api.allorigins.win/raw?url=" + enc,
+      "https://api.codetabs.com/v1/proxy?quest=" + enc,
+      "https://corsproxy.io/?url=" + enc,
+      "https://api.cors.lol/?url=" + enc,
+      "https://corsproxy.org/?" + enc,
+      "https://api.allorigins.win/get?url=" + enc
+    ];
+  }
+
+  function fetchWithTimeout(url, ms){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, ms) : null;
+    return fetch(url, ctrl ? { signal: ctrl.signal } : {})
+      .then(function(r){
+        if (timer) clearTimeout(timer);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      }, function(e){ if (timer) clearTimeout(timer); throw e; });
+  }
+
+  function looksLikeFeed(html){
+    return html && html.indexOf("tgme_widget_message") !== -1;
+  }
+
+  function fetchFeed(target){
+    var urls = proxyUrls(target);
+    var i = 0;
+    function attempt(){
+      if (i >= urls.length) return Promise.reject(new Error("all proxies failed"));
+      var url = urls[i++];
+      return fetchWithTimeout(url, 14000).then(function(text){
+        var html = text;
+        if (!looksLikeFeed(html)) {
+          // allorigins /get wraps the page in JSON
+          try {
+            var j = JSON.parse(text);
+            if (j && typeof j.contents === "string") html = j.contents;
+          } catch (e) {}
+        }
+        if (!looksLikeFeed(html)) throw new Error("unexpected response");
+        return html;
+      }).catch(function(){ return attempt(); });
+    }
+    return attempt();
+  }
+
+  /* ---------------- parsing Telegram HTML ---------------- */
+  var ALLOWED = { B:1, STRONG:1, I:1, EM:1, U:1, S:1, STRIKE:1, DEL:1, A:1, BR:1,
+                  CODE:1, PRE:1, BLOCKQUOTE:1, SPAN:1, SUB:1, SUP:1 };
+
+  function sanitize(node){
+    var frag = document.createDocumentFragment();
+    function walk(src, dst){
+      for (var n = src.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 3) { dst.appendChild(document.createTextNode(n.nodeValue)); continue; }
+        if (n.nodeType !== 1) continue;
+        var tag = n.tagName;
+        if (tag === "I" && n.classList.contains("emoji")) {
+          dst.appendChild(document.createTextNode(n.textContent));
+          continue;
+        }
+        if (!ALLOWED[tag]) { walk(n, dst); continue; }
+        var el = document.createElement(tag.toLowerCase());
+        if (tag === "A") {
+          var href = n.getAttribute("href") || "";
+          if (href.indexOf("//") === 0) href = "https:" + href;
+          else if (href.charAt(0) === "/") href = "https://t.me" + href;
+          if (!/^https?:\/\//i.test(href)) { walk(n, dst); continue; }
+          el.href = href; el.target = "_blank"; el.rel = "noopener";
+        }
+        walk(n, el);
+        dst.appendChild(el);
+      }
+    }
+    walk(node, frag);
+    return frag;
+  }
+
+  function safeUrl(u){
+    if (!u) return null;
+    u = String(u).trim();
+    if (u.indexOf("//") === 0) u = "https:" + u;
+    else if (u.charAt(0) === "/") u = "https://t.me" + u;
+    return /^https:\/\//i.test(u) ? u : null;
+  }
+
+  function bgUrl(style){
+    var m = /url\(['"]?([^'")]+)['"]?\)/.exec(style || "");
+    return m ? safeUrl(m[1]) : null;
+  }
+
+  function parsePosts(html){
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var nodes = doc.querySelectorAll(".tgme_widget_message[data-post]");
+    var out = [];
+    nodes.forEach(function(msg){
+      var post = msg.getAttribute("data-post") || "";
+      var id = parseInt((post.split("/")[1] || "0"), 10);
+      var p = { id: id, link: "https://t.me/" + post, photos: [], video: null,
+                audio: null, doc: null, preview: null, forwarded: null,
+                textNode: null, textPlain: "", date: null, views: null };
+
+      var fwd = msg.querySelector(".tgme_widget_message_forwarded_from_name");
+      if (fwd) p.forwarded = fwd.textContent.trim();
+
+      msg.querySelectorAll(".tgme_widget_message_photo_wrap").forEach(function(a){
+        var u = bgUrl(a.getAttribute("style"));
+        if (u && p.photos.indexOf(u) === -1) p.photos.push(u);
+      });
+      var sticker = msg.querySelector("img.tgme_widget_message_sticker");
+      var st = sticker && safeUrl(sticker.getAttribute("src"));
+      if (st) p.photos.push(st);
+
+      var video = msg.querySelector("video");
+      if (video) {
+        var vsrc = video.getAttribute("src");
+        var vs = video.querySelector("source");
+        if (!vsrc && vs) vsrc = vs.getAttribute("src");
+        var thumb = msg.querySelector(".tgme_widget_message_video_thumb");
+        p.video = { src: safeUrl(vsrc), poster: thumb ? bgUrl(thumb.getAttribute("style")) : null };
+      }
+      var audio = msg.querySelector("audio");
+      if (audio) p.audio = safeUrl(audio.getAttribute("src"));
+
+      var docTitle = msg.querySelector(".tgme_widget_message_document_title");
+      if (docTitle) {
+        var extra = msg.querySelector(".tgme_widget_message_document_extra");
+        p.doc = { title: docTitle.textContent.trim(),
+                  extra: extra ? extra.textContent.trim() : "" };
+      }
+
+      var pv = msg.querySelector(".tgme_widget_message_link_preview");
+      if (pv) {
+        var pvImg = pv.querySelector(".link_preview_image, .link_preview_right_image");
+        var pvT = pv.querySelector(".link_preview_title");
+        var pvD = pv.querySelector(".link_preview_description");
+        p.preview = {
+          href: safeUrl(pv.getAttribute("href")) || p.link,
+          img: pvImg ? bgUrl(pvImg.getAttribute("style")) : null,
+          title: pvT ? pvT.textContent.trim() : "",
+          desc: pvD ? pvD.textContent.trim() : ""
+        };
+      }
+
+      var text = msg.querySelector(".tgme_widget_message_text");
+      if (text) { p.textNode = text; p.textPlain = text.textContent.trim(); }
+
+      var time = msg.querySelector(".tgme_widget_message_date time, time[datetime]");
+      if (time) p.date = new Date(time.getAttribute("datetime"));
+
+      var views = msg.querySelector(".tgme_widget_message_views");
+      if (views) p.views = views.textContent.trim();
+
+      if (p.textPlain || p.photos.length || p.video || p.doc || p.audio) out.push(p);
+    });
+    return out; // oldest -> newest, as Telegram returns them
+  }
+
+  /* ---------------- rendering ---------------- */
+  var dateFmt = null, timeFmt = null;
+  try {
+    dateFmt = new Intl.DateTimeFormat("fa-IR-u-ca-persian",
+      { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    timeFmt = new Intl.DateTimeFormat("fa-IR", { hour: "2-digit", minute: "2-digit" });
+  } catch (e) {}
+
+  function faNum(n){ return String(n).replace(/\d/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹"[d]; }); }
+
+  function relative(d){
+    var s = Math.floor((Date.now() - d.getTime()) / 1000);
+    if (s < 90) return "همین حالا";
+    var m = Math.floor(s / 60);
+    if (m < 60) return faNum(m) + " دقیقه پیش";
+    var h = Math.floor(m / 60);
+    if (h < 24) return faNum(h) + " ساعت پیش";
+    var days = Math.floor(h / 24);
+    if (days < 30) return faNum(days) + " روز پیش";
+    return "";
+  }
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var TG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L7.68 12.7 2.87 11.2c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.35 1.54Z"/></svg>';
+  var LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.4 5.5"/><path d="M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7.1 7.1l1.4-1.4"/></svg>';
+
+  function renderPost(p, isNewest){
+    var card = el("article", "post");
+
+    var head = el("div", "post-head");
+    if (isNewest) head.appendChild(el("span", "badge-new", "جدیدترین مطلب"));
+    if (p.date && !isNaN(p.date)) {
+      var rel = relative(p.date);
+      var dateStr = p.date.toLocaleDateString();
+      if (dateFmt) {
+        var parts = {};
+        dateFmt.formatToParts(p.date).forEach(function(x){ parts[x.type] = x.value; });
+        dateStr = [parts.weekday, parts.day, parts.month, parts.year].filter(Boolean).join(" ");
+      }
+      var label = dateStr
+        + " — ساعت " + (timeFmt ? timeFmt.format(p.date) : "")
+        + (rel ? " (" + rel + ")" : "");
+      head.appendChild(el("span", "post-date", label));
+    }
+    if (p.views) {
+      var v = el("span", "post-views");
+      v.innerHTML = EYE;
+      v.appendChild(document.createTextNode(faNum(p.views.replace(/K/i, " هزار")) + " بازدید"));
+      head.appendChild(v);
+    }
+    head.appendChild(el("span", "spacer"));
+    var open = el("a", "icon-btn");
+    open.href = p.link; open.target = "_blank"; open.rel = "noopener";
+    open.title = "مشاهده این پست در تلگرام";
+    open.setAttribute("aria-label", "مشاهده این پست در تلگرام");
+    open.innerHTML = LINK;
+    head.appendChild(open);
+    card.appendChild(head);
+
+    if (p.forwarded) {
+      var f = el("div", "fwd");
+      f.appendChild(document.createTextNode("بازفرستاده‌شده از "));
+      f.appendChild(el("b", null, p.forwarded));
+      card.appendChild(f);
+    }
+
+    if (p.photos.length || p.video || p.audio) {
+      var media = el("div", "media " + (p.photos.length > 1 ? "many" : "one"));
+      p.photos.forEach(function(src){
+        var a = el("a"); a.href = p.link; a.target = "_blank"; a.rel = "noopener";
+        var img = el("img"); img.src = src; img.loading = "lazy";
+        img.alt = "عکس پیوست مطلب کانال کافی‌نت طلوع";
+        img.onerror = function(){ a.remove(); };
+        a.appendChild(img); media.appendChild(a);
+      });
+      if (p.video) {
+        if (p.video.src) {
+          var vid = document.createElement("video");
+          vid.controls = true; vid.preload = "none"; vid.src = p.video.src;
+          if (p.video.poster) vid.poster = p.video.poster;
+          vid.addEventListener("error", function(){
+            if (!p.video.poster || !vid.parentNode) return;
+            var va2 = el("a"); va2.href = p.link; va2.target = "_blank"; va2.rel = "noopener";
+            var vi2 = el("img"); vi2.src = p.video.poster; vi2.loading = "lazy";
+            vi2.alt = "ویدیوی پیوست مطلب — برای تماشا در تلگرام باز کنید";
+            va2.appendChild(vi2);
+            vid.parentNode.replaceChild(va2, vid);
+          }, true);
+          media.appendChild(vid);
+        } else if (p.video.poster) {
+          var va = el("a"); va.href = p.link; va.target = "_blank"; va.rel = "noopener";
+          var vi = el("img"); vi.src = p.video.poster; vi.loading = "lazy";
+          vi.alt = "ویدیوی پیوست مطلب — برای تماشا در تلگرام باز کنید";
+          va.appendChild(vi); media.appendChild(va);
+        }
+      }
+      if (p.audio) {
+        var au = document.createElement("audio");
+        au.controls = true; au.preload = "none"; au.src = p.audio;
+        media.appendChild(au);
+      }
+      card.appendChild(media);
+    }
+
+    if (p.textNode || p.textHtml) {
+      var t = el("div", "post-text");
+      if (p.textNode) t.appendChild(sanitize(p.textNode));
+      else {
+        var holder = document.createElement("div");
+        holder.innerHTML = p.textHtml;
+        t.appendChild(sanitize(holder));
+      }
+      card.appendChild(t);
+      if (p.textPlain.length > 700) {
+        t.classList.add("clamped");
+        var more = el("button", "more-btn", "ادامه مطلب ↓");
+        more.type = "button";
+        more.addEventListener("click", function(){
+          var clamped = t.classList.toggle("clamped");
+          more.textContent = clamped ? "ادامه مطلب ↓" : "بستن ↑";
+        });
+        card.appendChild(more);
+      }
+    }
+
+    if (p.doc) {
+      var d = el("a", "doc-chip");
+      d.href = p.link; d.target = "_blank"; d.rel = "noopener";
+      var ext = (p.doc.title.split(".").pop() || "FILE").slice(0, 4).toUpperCase();
+      d.appendChild(el("span", "doc-ico", ext));
+      var dt = el("span");
+      dt.appendChild(el("div", "t", p.doc.title));
+      dt.appendChild(el("div", "s", (p.doc.extra ? p.doc.extra + " · " : "") + "دریافت از تلگرام"));
+      d.appendChild(dt);
+      card.appendChild(d);
+    }
+
+    if (p.preview && (p.preview.title || p.preview.img)) {
+      var pv = el("a", "preview");
+      pv.href = p.preview.href; pv.target = "_blank"; pv.rel = "noopener";
+      if (p.preview.img) {
+        var pi = el("img"); pi.src = p.preview.img; pi.loading = "lazy"; pi.alt = "";
+        pi.onerror = function(){ pi.remove(); };
+        pv.appendChild(pi);
+      }
+      var pin = el("div", "pv-in");
+      if (p.preview.title) pin.appendChild(el("div", "pv-t", p.preview.title));
+      if (p.preview.desc) pin.appendChild(el("div", "pv-d", p.preview.desc));
+      pv.appendChild(pin);
+      card.appendChild(pv);
+    }
+
+    var foot = el("div", "post-foot");
+    var tg = el("a", "tg-link");
+    tg.href = p.link; tg.target = "_blank"; tg.rel = "noopener";
+    tg.innerHTML = TG;
+    tg.appendChild(document.createTextNode("مشاهده در تلگرام"));
+    foot.appendChild(tg);
+    var copy = el("button", "copy-btn", "کپی لینک پست");
+    copy.type = "button";
+    copy.addEventListener("click", function(){
+      function done(){ toast("لینک پست کپی شد ✅"); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(p.link).then(done, function(){ toast(p.link); });
+      } else toast(p.link);
+    });
+    foot.appendChild(copy);
+    card.appendChild(foot);
+    return card;
+  }
+
+  function render(){
+    var q = searchEl.value.trim();
+    feedEl.innerHTML = "";
+    var list = posts.filter(function(p){ return !q || p.textPlain.indexOf(q) !== -1; });
+    if (!list.length) {
+      var e = el("div", "empty");
+      e.appendChild(el("h2", null, q ? "مطلبی پیدا نشد" : "مطلبی برای نمایش نیست"));
+      e.appendChild(el("p", null, q
+        ? "در مطالب بارگذاری‌شده چیزی با «" + q + "» پیدا نشد. عبارت دیگری را امتحان کنید یا پست‌های قدیمی‌تر را بارگذاری کنید."
+        : "فعلاً مطلبی در کانال منتشر نشده است."));
+      feedEl.appendChild(e);
+      return;
+    }
+    var shown = q ? list : list.slice(0, displayLimit);
+    shown.forEach(function(p, i){
+      feedEl.appendChild(renderPost(p, !q && i === 0));
+    });
+    loadMoreWrap.hidden = !!q || shown.length >= list.length;
+  }
+
+  function skeletons(){
+    feedEl.innerHTML = "";
+    for (var i = 0; i < 3; i++) {
+      var s = el("div", "skeleton");
+      var a = el("div", "sk"); a.style.cssText = "height:16px;width:45%;margin-bottom:14px";
+      var b = el("div", "sk"); b.style.cssText = "height:16px;width:100%;margin-bottom:10px";
+      var c = el("div", "sk"); c.style.cssText = "height:16px;width:82%";
+      s.appendChild(a); s.appendChild(b); s.appendChild(c);
+      feedEl.appendChild(s);
+    }
+  }
+
+  function showError(){
+    feedEl.innerHTML = "";
+    var box = el("div", "error-box");
+    box.appendChild(el("h2", null, "مطالب بارگذاری نشد 😔"));
+    box.appendChild(el("p", null,
+      "دریافت مطالب ناموفق بود؛ شاید اینترنت مشکل داشته باشد. " +
+      "دوباره تلاش کنید یا مطالب را مستقیم در کانال تلگرام ببینید."));
+    var row = el("div", "row");
+    var retry = el("button", "btn btn-red", "تلاش دوباره");
+    retry.type = "button";
+    retry.addEventListener("click", function(){ load(false); });
+    var tg = el("a", "btn btn-line", "مشاهده در تلگرام");
+    tg.href = "https://t.me/" + CHANNEL; tg.target = "_blank"; tg.rel = "noopener";
+    row.appendChild(retry); row.appendChild(tg);
+    box.appendChild(row);
+    feedEl.appendChild(box);
+    statusEl.textContent = "دریافت مطالب ناموفق بود.";
+    loadMoreWrap.hidden = true;
+  }
+
+  /* ---------------- loading ---------------- */
+  // اول posts.json روی خود سایت خوانده می‌شود؛ این فایل را GitHub هر ۳۰ دقیقه
+  // از کانال تلگرام به‌روز می‌کند، پس در ایران بدون فیلترشکن هم سریع باز می‌شود.
+  // فقط اگر posts.json نبود، سراغ پروکسی‌ها می‌رویم.
+  function setStatus(updatedAt){
+    statusEl.innerHTML = "";
+    statusEl.appendChild(document.createTextNode(faNum(posts.length) + " مطلب از کانال "));
+    var b = el("b", null, "@" + CHANNEL); b.dir = "ltr";
+    statusEl.appendChild(b);
+    if (updatedAt && !isNaN(updatedAt)) {
+      var rel = relative(updatedAt);
+      statusEl.appendChild(document.createTextNode(
+        " — آخرین به‌روزرسانی " + (rel || ("ساعت " + (timeFmt ? timeFmt.format(updatedAt) : "")))));
+    }
+  }
+
+  function normalizePost(p){
+    p.photos = p.photos || [];
+    p.textPlain = p.textPlain || "";
+    p.date = p.date ? new Date(p.date) : null;
+    return p;
+  }
+
+  function loadFromSite(){
+    return fetchWithTimeout("posts.json?_=" + Date.now(), 10000)
+      .then(function(text){
+        var data = JSON.parse(text);
+        if (!data || !Array.isArray(data.posts) || !data.posts.length) {
+          throw new Error("posts.json empty");
+        }
+        posts = data.posts.map(normalizePost)
+          .sort(function(a, b){ return b.id - a.id; });
+        oldestId = Math.min.apply(null, posts.map(function(p){ return p.id; }));
+        fromSite = true;
+        displayLimit = 20;
+        render();
+        setStatus(data.updatedAt ? new Date(data.updatedAt) : null);
+      });
+  }
+
+  function loadViaProxy(older){
+    var target = FEED_URL + (older && oldestId ? "?before=" + oldestId : "")
+      + (older ? "&" : "?") + "_=" + Date.now();
+    return fetchFeed(target).then(function(html){
+      var fresh = parsePosts(html);           // oldest -> newest
+      if (!fresh.length) throw new Error("no posts");
+      if (older) {
+        var seen = {};
+        posts.forEach(function(p){ seen[p.id] = 1; });
+        var added = fresh.filter(function(p){ return !seen[p.id]; }).reverse();
+        posts = posts.concat(added);
+        displayLimit = posts.length;
+        if (!added.length) toast("پست قدیمی‌تری پیدا نشد");
+      } else {
+        posts = fresh.slice().reverse();      // newest first
+        displayLimit = posts.length;
+      }
+      oldestId = Math.min.apply(null, posts.map(function(p){ return p.id; }));
+      fromSite = false;
+      render();
+      setStatus(new Date());
+    });
+  }
+
+  function load(older){
+    if (loading) return;
+    // پست‌های قدیمی‌ترِ فایل سایت همین حالا در صفحه‌اند؛ فقط بیشتر نشان بده.
+    if (older && fromSite && displayLimit < posts.length) {
+      displayLimit += 20;
+      render();
+      return;
+    }
+    loading = true;
+    refreshBtn.classList.add("spin");
+    if (older) {
+      loadMoreBtn.disabled = true;
+      loadMoreBtn.textContent = "در حال بارگذاری…";
+    } else {
+      skeletons();
+      statusEl.textContent = "در حال دریافت آخرین مطالب…";
+    }
+    var work = older ? loadViaProxy(true)
+                     : loadFromSite().catch(function(){ return loadViaProxy(false); });
+    work.catch(function(){
+      if (older) toast("بارگذاری پست‌های قدیمی‌تر ناموفق بود؛ دوباره تلاش کنید");
+      else if (!posts.length) showError();
+      else toast("تازه‌سازی ناموفق بود؛ مطالب قبلی نمایش داده می‌شود");
+    }).then(function(){
+      loading = false;
+      refreshBtn.classList.remove("spin");
+      loadMoreBtn.disabled = false;
+      loadMoreBtn.textContent = "مشاهده پست‌های قدیمی‌تر";
+    });
+  }
+
+  refreshBtn.addEventListener("click", function(){ load(false); });
+  loadMoreBtn.addEventListener("click", function(){ load(true); });
+  searchEl.addEventListener("input", function(){ if (posts.length) render(); });
+
+  load(false);
+})();
+</script>
+</body>
+</html>

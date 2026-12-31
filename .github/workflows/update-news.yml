@@ -1,0 +1,43 @@
+name: به‌روزرسانی مطالب کانال تلگرام
+
+# هر ۳۰ دقیقه روی سرورهای GitHub (خارج از ایران) مطالب کانال تلگرام را
+# می‌گیرد و در posts.json و پوشه‌ی images/news روی خود سایت ذخیره می‌کند،
+# تا بازدیدکننده‌های داخل ایران بدون فیلترشکن مطالب را ببینند.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}   # اجرای دستی از تب Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-news
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: دریافت فایل‌های سایت
+        uses: actions/checkout@v4
+
+      - name: آماده‌سازی Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: دریافت مطالب کانال تلگرام
+        run: node scripts/fetch-news.mjs
+
+      - name: ذخیره‌ی مطالب جدید روی سایت
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posts.json images/news
+          if git diff --cached --quiet; then
+            echo "مطلب تازه‌ای نیست؛ چیزی ذخیره نشد."
+          else
+            git commit -m "به‌روزرسانی خودکار مطالب کانال تلگرام"
+            git push
+          fi
